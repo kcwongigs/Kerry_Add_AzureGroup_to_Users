@@ -92,7 +92,7 @@
                         "id": "_customsmartvalue_id_1761268443349",
                         "name": {
                             "type": "FREE",
-                            "value": "SecretValue"
+                            "value": "PValue"
                         },
                         "type": "SMART",
                         "query": {
@@ -220,7 +220,7 @@
                         ],
                         "sendIssue": false,
                         "contentType": "custom",
-                        "customBody": "grant_type=client_credentials&client_id={{AppId}}&client_secret={{SecretValue}}&resource=https://graph.microsoft.com",
+                        "customBody": "grant_type=client_credentials&client_id={{AppId}}&client_secret={{PValue}}&resource=https://graph.microsoft.com",
                         "method": "POST",
                         "responseEnabled": true,
                         "continueOnErrorEnabled": false
