@@ -1,0 +1,453 @@
+{
+    "cloud": true,
+    "rules": [
+        {
+            "id": 2837551,
+            "clientKey": "669cf246-1e50-3c6c-8ae8-db94d314ebda",
+            "name": "Azure Group Add",
+            "state": "DISABLED",
+            "description": "",
+            "authorAccountId": "62a037af954f50006fcbfef6",
+            "actor": {
+                "type": "ACCOUNT_ID",
+                "value": "557058:f58131cb-b67d-43c7-b30d-6b58d40bd077"
+            },
+            "created": 1761202847236,
+            "updated": 1761297620456,
+            "trigger": {
+                "id": "952145aa-8a9b-45fd-94a6-8221b0737d38",
+                "component": "TRIGGER",
+                "parentId": null,
+                "conditionParentId": null,
+                "schemaVersion": 3,
+                "type": "jira.manual.trigger.issue",
+                "value": {
+                    "inputFromUsers": false,
+                    "inputPrompts": [],
+                    "groups": [],
+                    "issueFilter": null,
+                    "jQLFilter": null
+                },
+                "children": [],
+                "conditions": [],
+                "connectionId": null
+            },
+            "components": [
+                {
+                    "id": "663affd6-6e63-4377-98a2-c8ac7b977b6e",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.create.variable",
+                    "value": {
+                        "id": "_customsmartvalue_id_1761268443349",
+                        "name": {
+                            "type": "FREE",
+                            "value": "TenantId"
+                        },
+                        "type": "SMART",
+                        "query": {
+                            "type": "SMART",
+                            "value": "b4e32179-e3f3-45fe-82a0-fcfc008d5491"
+                        },
+                        "lazy": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "80e0f074-b4a9-49c2-bd38-46ea5b2c81ec",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.create.variable",
+                    "value": {
+                        "id": "_customsmartvalue_id_1761268443349",
+                        "name": {
+                            "type": "FREE",
+                            "value": "AppId"
+                        },
+                        "type": "SMART",
+                        "query": {
+                            "type": "SMART",
+                            "value": "4fd58088-b5c2-4867-988d-1d4fa7dd4bdf"
+                        },
+                        "lazy": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "f8be16c6-a634-458e-958c-40b611ffd54e",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.create.variable",
+                    "value": {
+                        "id": "_customsmartvalue_id_1761268443349",
+                        "name": {
+                            "type": "FREE",
+                            "value": "SecretValue"
+                        },
+                        "type": "SMART",
+                        "query": {
+                            "type": "SMART",
+                            "value": "~DH8Q~q61Am6mGLGaqUBHX4LJRSV-gNwUJ~~pcj9"
+                        },
+                        "lazy": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "d072a7ec-0371-4ef6-a5b4-320a1a9de986",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.create.variable",
+                    "value": {
+                        "id": "_customsmartvalue_id_1761272984119",
+                        "name": {
+                            "type": "FREE",
+                            "value": "GroupData"
+                        },
+                        "type": "SMART",
+                        "query": {
+                            "type": "SMART",
+                            "value": "{{issue.customfield_10582.attributes.first}}"
+                        },
+                        "lazy": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "380bed5f-e6b2-47eb-9251-fd4bf1ef62f1",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.create.variable",
+                    "value": {
+                        "id": "_customsmartvalue_id_1761209011444",
+                        "name": {
+                            "type": "FREE",
+                            "value": "GroupId"
+                        },
+                        "type": "SMART",
+                        "query": {
+                            "type": "SMART",
+                            "value": "{{GroupData.split(\",\").first.trim()}}"
+                        },
+                        "lazy": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "cde7f3f7-6bfb-422e-9756-3caf94192a7a",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.create.variable",
+                    "value": {
+                        "id": "_customsmartvalue_id_1761209011444",
+                        "name": {
+                            "type": "FREE",
+                            "value": "UserData"
+                        },
+                        "type": "SMART",
+                        "query": {
+                            "type": "SMART",
+                            "value": "{{issue.customfield_10581.attributes.join(\";\")}}"
+                        },
+                        "lazy": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "f6426271-d3a8-4b19-9ed0-b1ef7f04423e",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.create.variable",
+                    "value": {
+                        "id": "_customsmartvalue_id_1761269604019",
+                        "name": {
+                            "type": "FREE",
+                            "value": "UserList"
+                        },
+                        "type": "SMART",
+                        "query": {
+                            "type": "SMART",
+                            "value": "{{UserData.replaceAll(\"\\\\[([a-zA-Z0-9-]+),[^]]*\\\\]\", \"$1\")}}"
+                        },
+                        "lazy": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "1e21d1a0-3e42-4022-b40b-c80d77fbb51a",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.issue.outgoing.webhook",
+                    "value": {
+                        "url": "https://login.microsoftonline.com/{{TenantId}}/oauth2/token",
+                        "headers": [
+                            {
+                                "id": "_header_1761202322884",
+                                "name": "Content-Type",
+                                "value": "application/x-www-form-urlencoded",
+                                "headerSecure": false
+                            }
+                        ],
+                        "sendIssue": false,
+                        "contentType": "custom",
+                        "customBody": "grant_type=client_credentials&client_id={{AppId}}&client_secret={{SecretValue}}&resource=https://graph.microsoft.com",
+                        "method": "POST",
+                        "responseEnabled": true,
+                        "continueOnErrorEnabled": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "1173f076-6d4e-45c0-a2c4-bbefb79eceb9",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.create.variable",
+                    "value": {
+                        "id": "_customsmartvalue_id_1761202521167",
+                        "name": {
+                            "type": "FREE",
+                            "value": "OAuthToken"
+                        },
+                        "type": "SMART",
+                        "query": {
+                            "type": "SMART",
+                            "value": "{{webResponse.body.access_token}}"
+                        },
+                        "lazy": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "9cf6ff7c-ea78-4e18-b81e-b094567ac657",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.issue.outgoing.webhook",
+                    "value": {
+                        "url": "https://graph.microsoft.com/v1.0/groups/{{GroupId}}/members",
+                        "headers": [
+                            {
+                                "id": "_header_1761272350139",
+                                "name": "Authorization",
+                                "value": "Bearer {{OAuthToken}}",
+                                "headerSecure": false
+                            }
+                        ],
+                        "sendIssue": false,
+                        "contentType": "empty",
+                        "customBody": null,
+                        "method": "GET",
+                        "responseEnabled": true,
+                        "continueOnErrorEnabled": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "5d69e22c-3bd8-43dd-b022-1de12f4c2b71",
+                    "component": "ACTION",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.create.variable",
+                    "value": {
+                        "id": "_customsmartvalue_id_1761273187367",
+                        "name": {
+                            "type": "FREE",
+                            "value": "GroupMembers"
+                        },
+                        "type": "SMART",
+                        "query": {
+                            "type": "SMART",
+                            "value": "{{webResponse.body}}"
+                        },
+                        "lazy": false
+                    },
+                    "children": [],
+                    "conditions": [],
+                    "connectionId": null
+                },
+                {
+                    "id": "13a277a5-3045-4d82-93ec-ed9a9f067630",
+                    "component": "BRANCH",
+                    "parentId": null,
+                    "conditionParentId": null,
+                    "schemaVersion": 1,
+                    "type": "jira.smart.values.branch",
+                    "value": {
+                        "id": "_customsmartvalue_id_1761268783240",
+                        "name": {
+                            "type": "FREE",
+                            "value": "UserId"
+                        },
+                        "type": "SMART",
+                        "query": {
+                            "type": "SMART",
+                            "value": "{{UserList.split(\";\")}}"
+                        },
+                        "lazy": false
+                    },
+                    "children": [
+                        {
+                            "id": "e204dd6d-029f-4e2b-90b0-413f04d44525",
+                            "component": "ACTION",
+                            "parentId": "13a277a5-3045-4d82-93ec-ed9a9f067630",
+                            "conditionParentId": null,
+                            "schemaVersion": 1,
+                            "type": "codebarrel.action.log",
+                            "value": "Group {{GroupId}} adding user: {{UserId}}",
+                            "children": [],
+                            "conditions": [],
+                            "connectionId": null
+                        },
+                        {
+                            "id": "6cde95a4-0f89-4a29-a5e1-f1664c83b1db",
+                            "component": "ACTION",
+                            "parentId": "13a277a5-3045-4d82-93ec-ed9a9f067630",
+                            "conditionParentId": null,
+                            "schemaVersion": 1,
+                            "type": "codebarrel.action.log",
+                            "value": "URL: https://graph.microsoft.com/v1.0/groups/{{GroupId}}/members/$ref",
+                            "children": [],
+                            "conditions": [],
+                            "connectionId": null
+                        },
+                        {
+                            "id": "d6629b02-446c-497e-ac54-5b65ee2f58ff",
+                            "component": "CONDITION",
+                            "parentId": "13a277a5-3045-4d82-93ec-ed9a9f067630",
+                            "conditionParentId": null,
+                            "schemaVersion": 1,
+                            "type": "jira.comparator.condition",
+                            "value": {
+                                "first": "{{GroupMembers.indexOf(UserId)}}",
+                                "second": "-1",
+                                "operator": "EQUALS"
+                            },
+                            "children": [],
+                            "conditions": [],
+                            "connectionId": null
+                        },
+                        {
+                            "id": "626909aa-d9ad-4e4d-999f-7641e58a1d30",
+                            "component": "ACTION",
+                            "parentId": "13a277a5-3045-4d82-93ec-ed9a9f067630",
+                            "conditionParentId": null,
+                            "schemaVersion": 1,
+                            "type": "jira.issue.outgoing.webhook",
+                            "value": {
+                                "url": "https://graph.microsoft.com/v1.0/groups/{{GroupId}}/members/$ref",
+                                "headers": [
+                                    {
+                                        "id": "_header_1761273597011",
+                                        "name": "Content-Type",
+                                        "value": "application/json",
+                                        "headerSecure": false
+                                    },
+                                    {
+                                        "id": "_header_1761273626750",
+                                        "name": "Authorization",
+                                        "value": "Bearer {{OAuthToken}}",
+                                        "headerSecure": false
+                                    }
+                                ],
+                                "sendIssue": false,
+                                "contentType": "custom",
+                                "customBody": "{\n  \"@odata.id\": \"https://graph.microsoft.com/v1.0/directoryObjects/{{UserId}}\"\n}",
+                                "method": "POST",
+                                "responseEnabled": true,
+                                "continueOnErrorEnabled": false
+                            },
+                            "children": [],
+                            "conditions": [],
+                            "connectionId": null
+                        },
+                        {
+                            "id": "7716978a-d18e-40e8-8f88-353933b0ea02",
+                            "component": "ACTION",
+                            "parentId": "13a277a5-3045-4d82-93ec-ed9a9f067630",
+                            "conditionParentId": null,
+                            "schemaVersion": 1,
+                            "type": "codebarrel.action.log",
+                            "value": "Add user {{UserId}} to group {{GroupId}} result: {{webResponse.status}}",
+                            "children": [],
+                            "conditions": [],
+                            "connectionId": null
+                        }
+                    ],
+                    "conditions": [],
+                    "connectionId": null
+                }
+            ],
+            "canOtherRuleTrigger": false,
+            "notifyOnError": "NEVER",
+            "projects": [],
+            "labels": [],
+            "tags": [
+                {
+                    "id": 4406673,
+                    "ruleIdUuid": "019a0fde-be04-765d-8d64-38ad56ba0456",
+                    "tagType": "IS_RULE_UPDATED",
+                    "tagValue": "true"
+                }
+            ],
+            "ruleScope": {
+                "resources": [
+                    "ari:cloud:jira::site/f5e0144a-27e6-49f6-b416-e0145e0ba24a"
+                ]
+            },
+            "ruleHome": {
+                "ruleLifecycleHome": {
+                    "locationARI": "ari:cloud:jira-servicedesk::site/f5e0144a-27e6-49f6-b416-e0145e0ba24a"
+                },
+                "ruleBillingHome": {
+                    "locationARI": "ari:cloud:jira-servicedesk::site/f5e0144a-27e6-49f6-b416-e0145e0ba24a"
+                }
+            },
+            "writeAccessType": "UNRESTRICTED",
+            "collaborators": [],
+            "billingType": "NORMAL",
+            "idUuid": "019a0fde-be04-765d-8d64-38ad56ba0456",
+            "partitionId": "90f39f40-24b4-42d2-ba7f-ea74a480c21c",
+            "currentVersionId": null
+        }
+    ]
+}
